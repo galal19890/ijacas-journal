@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IJACAS — International Journal of Advanced Computational &amp; Applied Sciences (Q1 Journal Template)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .serif-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+    .tab-active {
+      border-bottom: 2px solid #1e3a8a;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Institutional Bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span>ISSN: <strong>0000-0000 (Demo)</strong></span>
+        <span>e-ISSN: <strong>0000-0001 (Demo)</strong></span>
+        <span class="hidden sm:inline">Publisher: <strong>Meridian University Press (Demo)</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1 bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/50">
+          Q1 Quartile Template
+        </span>
+        <span class="text-slate-400">COPE-Aligned Peer Review</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-blue-950 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="serif-title text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+            International Journal of Advanced Computational &amp; Applied Sciences
+          </h1>
+          <p class="text-xs text-slate-500">An Open-Access, Double-Blind Peer-Reviewed Quarterly Journal</p>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <button type="button" data-nav="home" class="nav-btn tab-active py-1 transition">Home</button>
+        <button type="button" data-nav="issues" class="nav-btn hover:text-blue-900 py-1 transition">Current Issue</button>
+        <button type="button" data-nav="metrics" class="nav-btn hover:text-blue-900 py-1 transition">Indexing &amp; Metrics</button>
+        <button type="button" data-nav="board" class="nav-btn hover:text-blue-900 py-1 transition">Editorial Board</button>
+        <button type="button" data-nav="guidelines" class="nav-btn hover:text-blue-900 py-1 transition">For Authors</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="openSubmitBtn" class="bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
+          Submit Manuscript
+        </button>
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-slate-50 px-4 py-3 space-y-2 text-sm">
+      <button type="button" data-nav="home" class="nav-btn block w-full text-left py-1.5 font-medium text-slate-700">Home</button>
+      <button type="button" data-nav="issues" class="nav-btn block w-full text-left py-1.5 font-medium text-slate-700">Current Issue</button>
+      <button type="button" data-nav="metrics" class="nav-btn block w-full text-left py-1.5 font-medium text-slate-700">Indexing &amp; Metrics</button>
+      <button type="button" data-nav="board" class="nav-btn block w-full text-left py-1.5 font-medium text-slate-700">Editorial Board</button>
+      <button type="button" data-nav="guidelines" class="nav-btn block w-full text-left py-1.5 font-medium text-slate-700">For Authors</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Hero & Key Metrics Strip -->
+    <section id="sec-home" class="bg-gradient-to-br from-blue-950 via-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-10 shadow-lg">
+      <div class="grid lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-medium text-blue-100">
+            <span>Volume 14, Issue 4 (Template)</span>
+            <span>&bull;</span>
+            <span>Transparent Indexing &amp; Peer Review</span>
+          </div>
+          <h2 class="serif-title text-2xl sm:text-4xl font-bold leading-tight">
+            Advancing Rigorous, Reproducible Research Across Computational &amp; Applied Sciences
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            IJACAS publishes original, peer-reviewed research articles, systematic reviews, and methodological breakthroughs. All published papers receive a Crossref DOI, open-access archiving, and verifiable indexing metadata.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="heroBrowseBtn" class="bg-white text-blue-950 hover:bg-blue-50 font-semibold text-sm px-5 py-2.5 rounded-lg transition">
+              Browse Current Issue
+            </button>
+            <button type="button" id="heroMetricsBtn" class="bg-blue-800/70 hover:bg-blue-800 border border-blue-400/30 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition">
+              Verify Indexing &amp; Metrics
+            </button>
+          </div>
+        </div>
+
+        <!-- Sample Metric Cards (Clearly marked as template/sample values) -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-xs text-blue-200">Impact Factor (JCR)</div>
+            <div class="text-2xl font-bold mt-1">5.20 (Demo)</div>
+            <div class="text-[11px] text-emerald-300 mt-1">Q1 Target &bull; Computational Sciences (Demo)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-xs text-blue-200">CiteScore (Scopus)</div>
+            <div class="text-2xl font-bold mt-1">7.4 (Demo)</div>
+            <div class="text-[11px] text-emerald-300 mt-1">90th+ Percentile</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-xs text-blue-200">First Decision</div>
+            <div class="text-2xl font-bold mt-1">28 Days</div>
+            <div class="text-[11px] text-slate-300 mt-1">Median Review Time</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-4">
+            <div class="text-xs text-blue-200">Acceptance Rate</div>
+            <div class="text-2xl font-bold mt-1">18%</div>
+            <div class="text-[11px] text-slate-300 mt-1">Double-Blind Review</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Issue & Article Search -->
+    <section id="sec-issues" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="serif-title text-2xl font-bold text-slate-900">Current Issue &amp; Published Articles</h2>
+          <p class="text-sm text-slate-500 mt-1">Sample article layout demonstrating DOI resolution, open-access licensing, and citation export.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchInput" type="text" placeholder="Search title, keyword, or track..." class="w-full sm:w-64 px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900">
+        </div>
+      </div>
+
+      <!-- Topic Filter Pills -->
+      <div id="filterBar" class="flex flex-wrap gap-2">
+        <button type="button" data-topic="All" class="topic-btn bg-blue-900 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition">All Topics</button>
+        <button type="button" data-topic="AI & Machine Learning" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">AI &amp; Machine Learning</button>
+        <button type="button" data-topic="Systems & Networks" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Systems &amp; Networks</button>
+        <button type="button" data-topic="Applied Mathematics" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Applied Mathematics</button>
+        <button type="button" data-topic="Data Science" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Data Science</button>
+      </div>
+
+      <div id="articlesGrid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Indexing & Metrics Verification -->
+    <section id="sec-metrics" class="grid lg:grid-cols-5 gap-6 items-start">
+      <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="serif-title text-xl font-bold text-slate-900">Citation &amp; Quartile Trajectory (Sample Template)</h2>
+            <p class="text-xs text-slate-500">Illustrative multi-year trend chart ready to bind to verified Scopus &amp; JCR exports.</p>
+          </div>
+          <span class="text-xs font-semibold bg-blue-50 text-blue-900 px-2.5 py-1 rounded-md border border-blue-200">2022–2026</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="metricsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <h3 class="serif-title text-lg font-bold text-slate-900">Indexing &amp; Verification Registry</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Legitimate Q1 journals provide direct, verifiable database identifiers so authors can independently confirm active coverage before submitting.
+        </p>
+        <div class="space-y-3 text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-800">Scopus Source Record</div>
+              <div class="text-xs text-slate-500">Source ID: Demo-Prototype (Verify at Scopus)</div>
+            </div>
+            <a href="https://www.scopus.com/sources" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-900 hover:underline">Verify &rarr;</a>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-800">Clarivate JCR Profile</div>
+              <div class="text-xs text-slate-500">Edition: SCIE Target &bull; Sample Metric</div>
+            </div>
+            <a href="https://mjl.clarivate.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-900 hover:underline">Verify &rarr;</a>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-800">DOAJ &amp; Crossref DOI</div>
+              <div class="text-xs text-slate-500">Prefix: 10.00000/ijacas-demo</div>
+            </div>
+            <a href="https://doaj.org/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-900 hover:underline">Verify &rarr;</a>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-800">COPE Membership</div>
+              <div class="text-xs text-slate-500">Publication Ethics &amp; Retractions</div>
+            </div>
+            <a href="https://publicationethics.org/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-900 hover:underline">Verify &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Board & Peer Review Workflow -->
+    <section id="sec-board" class="space-y-6">
+      <div>
+        <h2 class="serif-title text-2xl font-bold text-slate-900">Editorial Board Structure</h2>
+        <p class="text-sm text-slate-500 mt-1">Role-based template ready to populate with verified academic editors and institutional affiliations.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-bold text-sm mb-3">EC</div>
+          <div class="text-xs font-semibold uppercase tracking-wide text-blue-900">Editor-in-Chief</div>
+          <div class="font-bold text-slate-900 mt-1">Prof. A. Vance, PhD (Sample)</div>
+          <div class="text-xs text-slate-500 mt-1">Dept. of Computer Science, Meridian University (Demo)</div>
+          <div class="text-xs text-slate-400 mt-2">ORCID: 0000-0000-0000-0000 (Demo)</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm mb-3">ME</div>
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Managing Editor</div>
+          <div class="font-bold text-slate-900 mt-1">Dr. L. Sterling, PhD (Sample)</div>
+          <div class="text-xs text-slate-500 mt-1">School of Applied Mathematics, Meridian University (Demo)</div>
+          <div class="text-xs text-slate-400 mt-2">ORCID: 0000-0000-0000-0000 (Demo)</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm mb-3">AE</div>
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Associate Editor — AI</div>
+          <div class="font-bold text-slate-900 mt-1">Prof. R. Al-Mansoor, PhD (Sample)</div>
+          <div class="text-xs text-slate-500 mt-1">Institute for Cyber &amp; Risk Systems (Demo)</div>
+          <div class="text-xs text-slate-400 mt-2">ORCID: 0000-0000-0000-0000 (Demo)</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center font-bold text-sm mb-3">AE</div>
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Associate Editor — Systems</div>
+          <div class="font-bold text-slate-900 mt-1">Dr. K. Chen, PhD (Sample)</div>
+          <div class="text-xs text-slate-500 mt-1">Center for Data Engineering (Demo)</div>
+          <div class="text-xs text-slate-400 mt-2">ORCID: 0000-0000-0000-0000 (Demo)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Author Guidelines & Peer Review Workflow + Submission Tracker -->
+    <section id="sec-guidelines" class="grid lg:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="serif-title text-xl font-bold text-slate-900">Editorial &amp; Peer-Review Workflow</h2>
+        <div class="space-y-3">
+          <div class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">Initial Scope &amp; Plagiarism Screening (3–5 Days)</div>
+              <p class="text-xs text-slate-600">Automated similarity check, ethics compliance, and scope verification by the Managing Editor.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">Double-Blind Peer Review (21–28 Days)</div>
+              <p class="text-xs text-slate-600">Evaluated by at least two independent domain reviewers with anonymized author identities.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">Editorial Decision &amp; Revisions</div>
+              <p class="text-xs text-slate-600">Accept, Minor Revision, Major Revision, or Reject with full reviewer reports.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">DOI Assignment &amp; Open-Access Publication</div>
+              <p class="text-xs text-slate-600">Typesetting, Crossref DOI registration, CC BY 4.0 licensing, and XML metadata deposit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Page Submission Tracker -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="serif-title text-xl font-bold text-slate-900">Manuscript Submission Portal</h2>
+            <p class="text-xs text-slate-500">Test the submission workflow to generate a tracking ID and preview status updates.</p>
+          </div>
+          <button type="button" id="openSubmitBtn2" class="text-xs font-semibold bg-blue-900 hover:bg-blue-800 text-white px-3.5 py-2 rounded-lg transition">
+            + New Submission
+          </button>
+        </div>
+        <div id="submissionsList" class="space-y-2.5 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+            No manuscripts submitted in this session yet. Click <strong>New Submission</strong> to test the editorial portal.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Editorial Office & Contact Card -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded-full">University Publisher &amp; Contact (Demo)</span>
+          <h2 class="serif-title text-xl font-bold text-slate-900">Meridian University Press &mdash; Editorial Office</h2>
+          <p class="text-xs text-slate-600">100 University Parkway, Research &amp; Publications Building, Suite 402 (Prototype Address)</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">Editorial Desk</div>
+            <div class="font-semibold text-slate-900 mt-0.5">+1 (555) 014-8920</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">Author Support</div>
+            <div class="font-semibold text-slate-900 mt-0.5">+1 (555) 019-3402</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-slate-500">Email</div>
+            <div class="font-semibold text-slate-900 mt-0.5">editorial@ijacas-demo.example</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>&copy; 2026 IJACAS &bull; Meridian University Press (Demo Prototype — Sample Data Only).</div>
+      <div class="flex gap-4">
+        <span>CC BY 4.0 License</span>
+        <span>&bull;</span>
+        <span>Editorial Office: editorial@ijacas-demo.example &bull; Tel: +1 (555) 014-8920</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Abstract / Citation Modal -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalTopic" class="text-xs font-semibold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded-full"></span>
+          <h3 id="modalTitle" class="serif-title text-xl font-bold text-slate-900 mt-2"></h3>
+          <p id="modalAuthors" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button type="button" id="closeArticleModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="text-sm text-slate-700 leading-relaxed border-t border-b border-slate-200 py-4" id="modalAbstract"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="modalDoi" class="text-xs font-mono text-slate-500"></span>
+        <button type="button" id="copyCitationBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+          Copy BibTeX / Citation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manuscript Submission Modal -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="serif-title text-lg font-bold text-slate-900">Submit Manuscript to IJACAS</h3>
+        <button type="button" id="closeSubmitModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="submitForm" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Manuscript Title *</label>
+          <input id="subTitle" type="text" required placeholder="Enter full manuscript title" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900/20">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Corresponding Author *</label>
+            <input id="subAuthor" type="text" required placeholder="Full name &amp; affiliation" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900/20">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Subject Track *</label>
+            <select id="subTrack" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+              <option value="Systems & Networks">Systems &amp; Networks</option>
+              <option value="Applied Mathematics">Applied Mathematics</option>
+              <option value="Data Science">Data Science</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Abstract *</label>
+          <textarea id="subAbstract" rows="3" required placeholder="Structured abstract (150–250 words)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-900/20"></textarea>
+        </div>
+        <label class="flex items-start gap-2 text-xs text-slate-600 cursor-pointer">
+          <input id="subEthics" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-blue-900">
+          <span>I confirm this manuscript is original, unpublished, not under consideration elsewhere, and adheres to COPE publication ethics.</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelSubmitBtn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold bg-blue-900 hover:bg-blue-800 text-white rounded-lg">Submit for Screening</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    const SAMPLE_ARTICLES = [
+      {
+        id: 'art-1',
+        topic: 'AI & Machine Learning',
+        title: 'Calibrated Uncertainty Quantification in Physics-Informed Neural Operators',
+        authors: 'M. Carter, S. Patel — Dept. of Computer Science, Meridian University (Sample)',
+        pages: 'pp. 101–118',
+        doi: '10.00000/ijacas-demo.2026.1404.01',
+        abstract: 'Sample abstract: We present a conformal calibration framework for neural operators solving partial differential equations, providing finite-sample coverage guarantees under distribution shift.'
+      },
+      {
+        id: 'art-2',
+        topic: 'Applied Mathematics',
+        title: 'Spectral Convergence of Adaptive Fractional-Order Galerkin Schemes',
+        authors: 'H. Al-Harbi, E. Novak — School of Mathematical Sciences (Sample)',
+        pages: 'pp. 119–136',
+        doi: '10.00000/ijacas-demo.2026.1404.02',
+        abstract: 'Sample abstract: Error bounds and stability proofs are established for variable-order fractional boundary value problems using weighted Jacobi polynomial bases.'
+      },
+      {
+        id: 'art-3',
+        topic: 'Systems & Networks',
+        title: 'Zero-Trust Micro-Segmentation for Latency-Sensitive Edge Clusters',
+        authors: 'T. Nguyen, D. Brooks — Center for Distributed Systems (Sample)',
+        pages: 'pp. 137–154',
+        doi: '10.00000/ijacas-demo.2026.1404.03',
+        abstract: 'Sample abstract: An eBPF-accelerated policy enforcement plane that reduces tail latency by 34% while enforcing cryptographic workload attestation across multi-tenant edge nodes.'
+      },
+      {
+        id: 'art-4',
+        topic: 'Data Science',
+        title: 'Causal Discovery in High-Dimensional Longitudinal Healthcare Cohorts',
+        authors: 'R. Gomez, F. Haddad — Institute for Data Analytics (Sample)',
+        pages: 'pp. 155–172',
+        doi: '10.00000/ijacas-demo.2026.1404.04',
+        abstract: 'Sample abstract: A scalable constraint-based causal graph estimator robust to informative censoring and irregular clinical visit intervals.'
+      }
+    ];
+
+    let activeTopic = 'All';
+    let searchQuery = '';
+    let activeModalArticle = null;
+    const userSubmissions = [];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const filtered = SAMPLE_ARTICLES.filter(a => {
+        const matchTopic = activeTopic === 'All' || a.topic === activeTopic;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q || a.title.toLowerCase().includes(q) || a.topic.toLowerCase().includes(q) || a.abstract.toLowerCase().includes(q);
+        return matchTopic && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="md:col-span-2 p-8 text-center bg-white border border-slate-200 rounded-xl text-sm text-slate-500">No sample articles match your filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded-full">${a.topic}</span>
+              <span class="text-slate-400">Open Access &bull; ${a.pages}</span>
+            </div>
+            <h3 class="serif-title text-lg font-bold text-slate-900 mt-2.5 leading-snug">${a.title}</h3>
+            <p class="text-xs text-slate-500 mt-1">${a.authors}</p>
+            <p class="text-xs text-slate-600 mt-2.5 line-clamp-2">${a.abstract}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
+            <span class="font-mono text-slate-400">DOI: ${a.doi}</span>
+            <button type="button" data-article-id="${a.id}" class="read-article-btn font-semibold text-blue-900 hover:underline">
+              Abstract &amp; Cite &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.read-article-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const art = SAMPLE_ARTICLES.find(x => x.id === btn.dataset.articleId);
+          if (!art) return;
+          activeModalArticle = art;
+          document.getElementById('modalTopic').textContent = art.topic;
+          document.getElementById('modalTitle').textContent = art.title;
+          document.getElementById('modalAuthors').textContent = `${art.authors} • ${art.pages}`;
+          document.getElementById('modalAbstract').textContent = art.abstract;
+          document.getElementById('modalDoi').textContent = `DOI: ${art.doi}`;
+          document.getElementById('articleModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    function renderSubmissions() {
+      const list = document.getElementById('submissionsList');
+      if (!userSubmissions.length) return;
+      list.innerHTML = userSubmissions.map(s => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-slate-900 text-xs sm:text-sm">${s.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${s.id} &bull; ${s.track} &bull; ${s.author}</div>
+          </div>
+          <span class="shrink-0 text-[11px] font-semibold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${s.status}</span>
+        </div>
+      `).join('');
+    }
+
+    // Navigation & Scroll
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById('sec-' + btn.dataset.nav);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('tab-active'));
+        document.querySelectorAll(`.nav-btn[data-nav="${btn.dataset.nav}"]`).forEach(b => b.classList.add('tab-active'));
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.getElementById('heroBrowseBtn').addEventListener('click', () => {
+      document.getElementById('sec-issues').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('heroMetricsBtn').addEventListener('click', () => {
+      document.getElementById('sec-metrics').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Filters & Search
+    document.querySelectorAll('.topic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTopic = btn.dataset.topic;
+        document.querySelectorAll('.topic-btn').forEach(b => {
+          b.className = 'topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition';
+        });
+        btn.className = 'topic-btn bg-blue-900 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition';
+        renderArticles();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderArticles();
+    });
+
+    // Modals
+    document.getElementById('closeArticleModal').addEventListener('click', () => {
+      document.getElementById('articleModal').classList.add('hidden');
+    });
+
+    document.getElementById('copyCitationBtn').addEventListener('click', () => {
+      if (!activeModalArticle) return;
+      const cite = `${activeModalArticle.authors}. "${activeModalArticle.title}." IJACAS (2026), ${activeModalArticle.pages}. DOI: ${activeModalArticle.doi}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cite).then(() => showToast('Citation copied to clipboard.')).catch(() => fallbackCopy(cite));
+      } else {
+        fallbackCopy(cite);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Citation copied to clipboard.');
+    }
+
+    const openSubmit = () => document.getElementById('submitModal').classList.remove('hidden');
+    const closeSubmit = () => document.getElementById('submitModal').classList.add('hidden');
+    document.getElementById('openSubmitBtn').addEventListener('click', openSubmit);
+    document.getElementById('openSubmitBtn2').addEventListener('click', openSubmit);
+    document.getElementById('closeSubmitModal').addEventListener('click', closeSubmit);
+    document.getElementById('cancelSubmitBtn').addEventListener('click', closeSubmit);
+
+    document.getElementById('submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('subTitle').value.trim();
+      const author = document.getElementById('subAuthor').value.trim();
+      const track = document.getElementById('subTrack').value;
+      const id = 'IJACAS-2026-' + String(100 + userSubmissions.length + 1);
+      userSubmissions.unshift({ id, title, author, track, status: 'Initial Screening' });
+      renderSubmissions();
+      document.getElementById('submitForm').reset();
+      closeSubmit();
+      showToast(`Manuscript ${id} submitted for screening.`);
+    });
+
+    // Chart.js Sample Metrics
+    window.addEventListener('load', () => {
+      renderArticles();
+      if (typeof Chart !== 'undefined') {
+        const ctx = document.getElementById('metricsChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['2022', '2023', '2024', '2025', '2026'],
+            datasets: [
+              {
+                label: 'CiteScore (Sample)',
+                data: [4.2, 5.1, 6.0, 6.8, 7.4],
+                borderColor: '#1e3a8a',
+                backgroundColor: 'rgba(30, 58, 138, 0.1)',
+                tension: 0.3,
+                fill: true
+              },
+              {
+                label: 'Impact Factor (Sample)',
+                data: [2.9, 3.4, 4.1, 4.6, 5.2],
+                borderColor: '#059669',
+                backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                tension: 0.3,
+                fill: true
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top' }
+            },
+            scales: {
+              y: { beginAtZero: true }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
