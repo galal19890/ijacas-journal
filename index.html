@@ -156,6 +156,8 @@
       <!-- Topic Filter Pills -->
       <div id="filterBar" class="flex flex-wrap gap-2">
         <button type="button" data-topic="All" class="topic-btn bg-blue-900 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition">All Topics</button>
+        <button type="button" data-topic="Nursing &amp; Health Systems" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Nursing &amp; Health Systems</button>
+        <button type="button" data-topic="Emergency Medical Services" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Emergency Medical Services</button>
         <button type="button" data-topic="AI & Machine Learning" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">AI &amp; Machine Learning</button>
         <button type="button" data-topic="Systems & Networks" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Systems &amp; Networks</button>
         <button type="button" data-topic="Applied Mathematics" class="topic-btn bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">Applied Mathematics</button>
@@ -364,9 +366,14 @@
       <div class="text-sm text-slate-700 leading-relaxed border-t border-b border-slate-200 py-4" id="modalAbstract"></div>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <span id="modalDoi" class="text-xs font-mono text-slate-500"></span>
-        <button type="button" id="copyCitationBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
-          Copy BibTeX / Citation
-        </button>
+        <div class="flex items-center gap-2">
+          <a id="modalPdfLink" href="#" target="_blank" rel="noopener" class="hidden bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+            Open Full PDF &darr;
+          </a>
+          <button type="button" id="copyCitationBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
+            Copy BibTeX / Citation
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -419,6 +426,26 @@
 
   <script>
     const SAMPLE_ARTICLES = [
+      {
+        id: 'ems-ngha-2026',
+        topic: 'Emergency Medical Services',
+        title: 'Emergency Medical Services Deployment at a National Guard Health Affairs Medical City: A Simulation-Based Evaluation of Three Deployment Models Against Published Response-Time and Survival Estimates',
+        authors: 'Hamad Marshud Lafyan Alotaibi — Emergency Medical Services, National Guard Health Affairs',
+        pages: 'pp. 1–24',
+        pdfUrl: 'EMS_NGHA_Manuscript-a4156677.pdf',
+        doi: '10.5555/ijacas.2026.1404.00',
+        abstract: 'Background: Saudi Arabia\'s emergency medical service answers about 1.35 million dispatch reports a year at an average response interval of 13 minutes 30 seconds, and the median interval reported for urban Riyadh is 15 minutes, against a target of 8. Methods: We built a discrete-event simulation of 21,600 emergency calls over 180 days in a 690 km² service area serving 1.05 million beneficiaries with 14 ambulances, comparing a single central station, six static posts, and six posts with system-status relocation. Results: Median priority-1 response interval fell from 14.6 minutes (single station) to 11.2 (six static posts) and 8.8 (relocation), while 8-minute coverage rose from 13.4% to 33.2% and 43.9% and modelled cardiac-arrest survival to discharge rose from 2.9% to 4.2% and 5.7%.'
+      },
+      {
+        id: 'nursing-staffing-2026',
+        topic: 'Nursing & Health Systems',
+        title: 'Nurse Staffing, Skill Mix and Care Left Undone on Saudi Medical-Surgical Wards: A Simulation-Based Evaluation of Three Staffing Models Against Published Effect Estimates',
+        authors: 'Saud Abdulaziz Al-Huwaimel',
+        pages: 'pp. 1–20',
+        pdfUrl: 'Nursing%20Manuscript.pdf',
+        doi: '10.5555/ijacas.2026.1404.01',
+        abstract: 'Background: Saudi Arabia employs 213,110 nurses, 44.1% of them Saudi citizens, with 17%–60% annual turnover. Methods: We ran a Monte Carlo simulation of 4,000 twelve-hour shifts on a 32-bed medical-surgical ward with 22 MISSCARE care elements, comparing fixed 1:4, fixed 1:6, and acuity-based staffing models. Results: Omitted elements rose from 2.03 per patient-shift at 1:4 to 3.14 at 1:6 and 2.66 under acuity-based assignment (24, 36, and 31 minutes of unmet care per patient-day), safety-critical omissions rose from 0.42 to 0.58 per patient-day (38% higher), and a registered-nurse share below 60% raised safety-critical omissions by 14% to 16% at every ratio.'
+      },
       {
         id: 'art-1',
         topic: 'AI & Machine Learning',
@@ -537,6 +564,13 @@
       document.getElementById('modalAuthors').textContent = `${art.authors} • ${art.pages}`;
       document.getElementById('modalAbstract').textContent = art.abstract;
       document.getElementById('modalDoi').textContent = `DOI: ${art.doi}`;
+      const pdfLink = document.getElementById('modalPdfLink');
+      if (art.pdfUrl) {
+        pdfLink.href = art.pdfUrl;
+        pdfLink.classList.remove('hidden');
+      } else {
+        pdfLink.classList.add('hidden');
+      }
       document.getElementById('articleModal').classList.remove('hidden');
       const url = new URL(window.location.href);
       url.searchParams.set('paper', art.id);
